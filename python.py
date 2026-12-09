@@ -26,13 +26,18 @@ score = 0
 question_number = 0
 for question in questions:
     print(question)
-    for option in options[question_number]:
-        print(option)
+    question_options = options[question_number]
+    choice_labels = tuple(option.split(")", 1)[0] for option in question_options)
+    left_shape, right_shape = ("(", ")") if len(question_options) > 1 else ("[", "]")
+    for label, option in zip(choice_labels, question_options):
+        _, choice_text = option.split(") ", 1)
+        print(f"{left_shape}{label}{right_shape} {choice_text}")
+    accepted_choices = ", ".join(choice_labels)
     while True:
-        guess = input("Enter A, B, or C, or S to skip: ").strip().upper()
-        if guess in ("A", "B", "C", "S"):
+        guess = input(f"Enter {accepted_choices}, or S to skip: ").strip().upper()
+        if guess in (*choice_labels, "S"):
             break
-        print("Invalid input. Please enter A, B, C, or S.")
+        print(f"Invalid input. Please enter {accepted_choices}, or S.")
     if guess == "S":
         print("Question skipped.")
     elif guess == answers[question_number]:
